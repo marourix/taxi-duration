@@ -1,0 +1,27 @@
+.venv/
+.venv311/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+data/
+*.parquet
+artifacts_taxi/
+mlartifacts/
+mlruns/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+*.pem
+*.key
+# Le modèle réel sera transféré par un mécanisme de livraison dédié, pas via Git.
+models/*.joblib
+models/manifest.json
+requirements-model.txt
+releases/
+deploy/iam-generated/
+app_backup_*/
+_taxi_update/

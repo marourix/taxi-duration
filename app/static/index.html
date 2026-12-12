@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Taxi — durée estimée</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">NYC TAXI / MLOPS LAB</span><a href="/docs">Explorer l’API ↗</a></header>
+    <section class="intro"><span class="eyebrow">PRÉDICTION DE DURÉE</span>
+      <h1>Une course.<br>Une durée estimée.</h1>
+      <p>Explorez les trajets de New York en février 2023. Deux zones, une heure de départ : notre modèle estime la durée de la course.</p>
+      <div class="period-banner"><span class="period-dot"></span><div><strong>Démo historique · Février 2023</strong><span>Choisissez une date du 1er au 28 février 2023, en heure de New York.</span></div></div>
+    </section>
+    <section class="workspace">
+      <form id="trip-form" class="card">
+        <div class="card-title"><h2>Votre trajet</h2><span class="badge">01 — 28 FÉV.</span></div>
+        <div class="zones">
+          <label>Zone de départ<input name="pickup_zone" type="number" min="1" max="263" step="1" value="140" required></label>
+          <label>Zone d’arrivée<input name="dropoff_zone" type="number" min="1" max="263" step="1" value="68" required></label>
+        </div>
+        <p class="hint">Identifiants des zones TLC, de 1 à 263. Ce ne sont pas des adresses ni des coordonnées GPS.</p>
+        <label>Date et heure du départ<input name="departure_datetime" type="datetime-local" min="2023-02-01T00:00" max="2023-02-28T23:59" step="60" value="2023-02-20T19:29" required></label>
+        <p class="hint">Février 2023 uniquement. Heure locale de New York (America/New_York), même si votre ordinateur est en France.</p>
+        <button id="submit-button" type="submit">Estimer la durée <span>→</span></button>
+      </form>
+      <section class="card result" aria-live="polite" aria-atomic="true">
+        <span class="eyebrow">ESTIMATION DU MODÈLE</span>
+        <p id="status">Prêt à estimer</p>
+        <div id="estimate">— <span>min</span></div>
+        <p id="message">La durée s’affichera ici après votre demande.</p>
+        <p id="model-info" class="hint"></p>
+      </section>
+    </section>
+    <section class="method"><div><span>APPRENTISSAGE</span><strong>Janvier 2023</strong></div><div><span>PÉRIODE DE DÉMONSTRATION</span><strong>Février 2023</strong></div><div><span>MODÈLE UTILISÉ</span><strong>Régression enrichie</strong></div></section>
+    <footer><strong>Une estimation historique, pas un calcul d’itinéraire.</strong> Modèle évalué sur des trajets de 1 à 60 minutes. Pas de trafic ni d’accidents en temps réel. La durée estimée n’est pas une garantie d’arrivée.</footer>
+  </main>
+</body>
+</html>

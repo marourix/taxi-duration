@@ -1,0 +1,21 @@
+{
+  "tests": "16 tests unittest passed",
+  "javascript": "node --check app/static/app.js passed",
+  "tested_runtime": "3.12.16",
+  "test_dependencies": {
+    "fastapi": "0.141.1",
+    "pydantic": "2.13.4",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3",
+    "httpx": "0.28.1"
+  },
+  "limitations": [
+    "Real user joblib not supplied; must be exported locally.",
+    "Docker engine unavailable: image not built or run here.",
+    "Windows/Python 3.11 not executed here; target is Python 3.11.",
+    "GitHub CI and AWS deployment not executed."
+  ]
+}
